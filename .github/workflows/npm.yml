@@ -1,4 +1,4 @@
-﻿name: Publish signed Unity UPM package to npm
+name: Publish signed Unity UPM package to npm
 
 on:
   workflow_dispatch:
@@ -15,16 +15,18 @@ jobs:
 
     permissions:
       contents: read
+      id-token: write # npm trusted publishing: GitHub confirms the workflow, no token is needed
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js for npm publish
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20.x"
+          node-version: "24.x" # trusted publishing needs npm 11.5.1 or newer
           registry-url: "https://registry.npmjs.org/"
+          package-manager-cache: false
 
       - name: Install Unity UPM CLI
         shell: bash
@@ -61,6 +63,7 @@ jobs:
       - name: Publish signed package to npm
         shell: bash
         env:
+          # Used only if the package has no trusted publisher on npmjs.com.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
@@ -77,4 +80,3 @@ jobs:
           echo "Publishing package: $PACKAGE_FILE"
 
           npm publish "$PACKAGE_FILE" --access public
-
