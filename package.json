@@ -1,11 +1,14 @@
 {
   "name": "com.avmedvedskiy.logsystem",
   "displayName": "Services.LogSystem",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "unity": "2018.4",
   "author": "avmedvedskiy",
   "description": "Save log from unity to text files on Device",
   "keywords": [
     "common","logs"
-  ]
+  ],
+  "_upm": {
+    "changelog": "### Documentation\n - Add README: setup, log files, sending, screenshots, privacy, known limitations\n - No code changes"
+  }
 }
